@@ -128,7 +128,15 @@ NumPy 2.0.2 and SciPy 1.13.1.
 
 Each file lists one subject per row with the columns `dataset`,
 `subject_id` and `split`. Subject IDs are the original dataset IDs (TUH
-subject codes and BIDS `sub-` labels).
+subject codes, BIDS `sub-` labels, and the subject codes used by FRC-EEG,
+BED and BALLADEER).
+
+The foundation datasets are used only through their training and validation
+subjects for training and hyperparameter search; their test subjects form
+the FM Train-Test evaluation. The evaluation datasets (PEERS, FRC-EEG, BED,
+BALLADEER) are split independently. Their training and validation subjects
+are used only for fine-tuning, and their test subjects only for the final
+evaluation.
 
 | File | `dataset` value | Train | Validation | Test |
 |------|-----------------|------:|-----------:|-----:|
@@ -136,5 +144,18 @@ subject codes and BIDS `sub-` labels).
 | | `ds005385` (DVS-rsEEG) | 580 | 14 | 14 |
 | | `ds005486` (PREDICT) | 152 | 4 | 3 |
 | [`splits/peers_ds004395.csv`](splits/peers_ds004395.csv) | `ds004395` (PEERS) | 230 | 15 | 100 |
+| [`splits/frc_eeg.csv`](splits/frc_eeg.csv) | `FRC-EEG` | 15 | 5 | 10 |
+| [`splits/bed.csv`](splits/bed.csv) | `BED` | 8 | 3 | 10 |
+| [`splits/balladeer.csv`](splits/balladeer.csv) | `BALLADEER` | 107 | 6 | 10 |
 
 The PEERS split is the same for the 1 s and the 4 s settings.
+
+Sources of the evaluation datasets other than PEERS:
+
+- **FRC-EEG:** *EEG dataset of Fusion relaxation and concentration moods*,
+  Mendeley Data v1, [doi:10.17632/8c26dn6c7w.1](https://doi.org/10.17632/8c26dn6c7w.1).
+- **BED:** *BED: A New Data Set for EEG-Based Biometrics*, IEEE Internet of
+  Things Journal, 2021, [doi:10.1109/JIOT.2021.3061727](https://doi.org/10.1109/JIOT.2021.3061727).
+- **BALLADEER:** *A Multimodal Dataset for Neurophysiological and AI
+  Applications*, Scientific Data, 2026,
+  [doi:10.1038/s41597-026-06758-7](https://doi.org/10.1038/s41597-026-06758-7).

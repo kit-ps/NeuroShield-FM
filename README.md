@@ -161,6 +161,9 @@ This repository includes:
 - `preprocessing/peers_channel_map.json`
 - `splits/foundation.csv`
 - `splits/peers_ds004395.csv`
+- `splits/frc_eeg.csv`
+- `splits/bed.csv`
+- `splits/balladeer.csv`
 - `eeg_auth_train_optuna.py`
 - `eeg_auth_replicate_best_varlen.py`
 - `eeg_auth_finetune.py`
