@@ -81,6 +81,7 @@ NeuroShield does not expect raw EDF/BDF files directly. The main training and ev
 
 For reproducible inference, keep these assumptions aligned with the training pipeline:
 
+- **Signal preprocessing:** common-average reference, 50 Hz and 60 Hz notch filters, 1–45 Hz band-pass, and resampling to `500 Hz`. See [PREPROCESSING.md](PREPROCESSING.md) for the full pipeline, per-dataset windowing, subject splits, and checkpoint provenance.
 - **Amplitude unit and quality control:** `X` must contain EEG amplitudes in **microvolts (µV)**. Convert volt-valued data before processing: `X_uv = X_volts * 1e6`.
 
   To match the released training-data preprocessing, evaluate each candidate window using the 99.5th percentile of its absolute amplitudes:
@@ -156,6 +157,10 @@ Main scripts:
 
 This repository includes:
 
+- `PREPROCESSING.md`
+- `preprocessing/peers_channel_map.json`
+- `splits/foundation.csv`
+- `splits/peers_ds004395.csv`
 - `eeg_auth_train_optuna.py`
 - `eeg_auth_replicate_best_varlen.py`
 - `eeg_auth_finetune.py`
